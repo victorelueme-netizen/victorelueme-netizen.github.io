@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groot Fun Facts - Guardian of the Galaxy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #1a472a;
+            background-image: linear-gradient(to bottom, #1a472a, #2d5a3d);
+            text-align: left;
+            padding-top: 80px;
+            padding-left: 220px;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2d5a3d;
+            color: #ffffff;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+            color: #8fbc8f;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            gap: 15px;
+        }
+
+        .navbar a {
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: #3a6b47;
+            color: #ffffff;
+        }
+
+        .navbar a.active {
+            background-color: #8fbc8f;
+            color: #1a472a;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 200px;
+            height: calc(100vh - 80px);
+            background-color: #2d5a3d;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+
+        .sidebar h3 {
+            color: #8fbc8f;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3a6b47;
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #3a6b47;
+            border-radius: 4px;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: #8fbc8f;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3a6b47;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #8fbc8f;
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        /* Image Styles */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(45, 90, 61, 0.7);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        /* Fun Facts Styles */
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .fact-card {
+            background-color: #2d5a3d;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            border-left: 5px solid #8fbc8f;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h3 {
+            color: #8fbc8f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fact-card i {
+            font-size: 1.2rem;
+        }
+
+        .fact-card p {
+            margin-bottom: 0;
+        }
+
+        /* Did You Know Section */
+        .did-you-know {
+            background-color: #3a6b47;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #8fbc8f;
+        }
+
+        .did-you-know h3 {
+            color: #8fbc8f;
+            margin-bottom: 15px;
+        }
+
+        /* Groot Trivia Styles */
+        .trivia-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .trivia-list li {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: rgba(58, 107, 71, 0.5);
+            border-radius: 4px;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: #2d5a3d;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        th, td {
+            border: 1px solid #3a6b47;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3a6b47;
+            color: #8fbc8f;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(58, 107, 71, 0.5);
+        }
+
+        /* Video Styles */
+        .video-container {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .video-container iframe {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Gallery Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .gallery-item {
+            background-color: #2d5a3d;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .gallery-item p {
+            padding: 15px;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            background-color: #2d5a3d;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8fbc8f;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #3a6b47;
+            border-radius: 4px;
+            background-color: #1a472a;
+            color: #e0e0e0;
+        }
+
+        button {
+            background-color: #8fbc8f;
+            color: #1a472a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #7ca87c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding-left: 0;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            header {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .gallery, .facts-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>I Am Groot</h1>
+        <nav class="navbar">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#"><i class="fas fa-bolt"></i> Powers</a>
+            <a href="#"><i class="fas fa-images"></i> Gallery</a>
+            <a href="#"><i class="fas fa-video"></i> Videos</a>
+            <a href="#" class="active"><i class="fas fa-star"></i> Fun Facts</a>
+        </nav>
+    </header>
+
+    <aside class="sidebar">
+        <h3>Groot Facts</h3>
+        <ul>
+            <li>Species: Flora colossus</li>
+            <li>Homeworld: Planet X</li>
+            <li>First Appearance: 1960</li>
+            <li>Language: Only says "I am Groot"</li>
+            <li>Affiliation: Guardians of the Galaxy</li>
+        </ul>
+    </aside>
+
+    <main>
+        <!-- Fun Facts Page -->
+        <section id="fun-facts">
+            <div class="hero">
+                <h2>Groot Fun Facts</h2>
+                <img src="https://static.wikia.nocookie.net/marvelmovies/images/4/4c/GOTG_Groot_Poster.jpg/revision/latest/scale-to-width-down/1200?cb=20160512212218" alt="Groot from Guardians of the Galaxy">
+                <p>Discover some amazing and little-known facts about everyone's favorite Flora colossus!</p>
+            </div>
+            
+            <div class="facts-container">
+                <div class="fact-card">
+                    <h3><i class="fas fa-language"></i> Universal Language</h3>
+                    <p>Despite only saying "I am Groot," his close friends like Rocket Raccoon can understand the subtle inflections in his voice that convey different meanings.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-recycle"></i> Regeneration Power</h3>
+                    <p>Groot can regenerate from even the smallest twig, which is how Baby Groot came to be after his heroic sacrifice in the first Guardians movie.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-tree"></i> Flora Colossus</h3>
+                    <p>Groot is from a species called Flora Colossus from Planet X. His species has a hive-mind collective consciousness called the "Groot" that shares knowledge.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-microphone"></i> Vin Diesel's Voice</h3>
+                    <p>Vin Diesel provides the voice for Groot in the Marvel Cinematic Universe. He recorded the line "I am Groot" in multiple languages for international releases.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-fire"></i> Fire Weakness</h3>
+                    <p>Despite his incredible strength and regenerative abilities, Groot is highly vulnerable to fire due to his wooden composition.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-seedling"></i> Baby Groot's Popularity</h3>
+                    <p>Baby Groot became so popular after Guardians of the Galaxy Vol. 2 that he got his own series of animated shorts called "I Am Groot" on Disney+.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-history"></i> Comic Book Origins</h3>
+                    <p>Groot first appeared in Marvel Comics in 1960, originally as a villain who planned to capture humans for experimentation.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <h3><i class="fas fa-lightbulb"></i> Bioluminescence</h3>
+                    <p>Groot can create bioluminescent spores from his body that can illuminate dark areas, as seen in the first Guardians movie.</p>
+                </div>
+            </div>
+            
+            <div class="did-you-know">
+                <h3><i class="fas fa-question-circle"></i> Did You Know?</h3>
+                <p>Vin Diesel was so moved by Groot's sacrifice scene in the first Guardians of the Galaxy that he reportedly cried during the recording session. The emotional depth he brought to the simple line "We are Groot" helped make the moment one of the most memorable in the MCU.</p>
+            </div>
+            
+            <h3>Groot's Evolution Timeline</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Form</th>
+                        <th>Appearance</th>
+                        <th>Notable Characteristics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Original Groot</td>
+                        <td>Guardians of the Galaxy (2014)</td>
+                        <td>Heroic, self-sacrificing, powerful fighter</td>
+                    </tr>
+                    <tr>
+                        <td>Baby Groot</td>
+                        <td>Guardians of the Galaxy Vol. 2 (2017)</td>
+                        <td>Adorable, curious, loves dancing</td>
+                    </tr>
+                    <tr>
+                        <td>Teen Groot</td>
+                        <td>Avengers: Infinity War (2018)</td>
+                        <td>Rebellious, video game obsessed</td>
+                    </tr>
+                    <tr>
+                        <td>Adult Groot</td>
+                        <td>Avengers: Endgame (2019)</td>
+                        <td>Mature, responsible Guardian</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>More Groot Trivia</h3>
+            <ul class="trivia-list">
+                <li>Groot's design was inspired by butler and caretaker characters from old movies</li>
+                <li>In the comics, Groot was once a college student on his home planet</li>
+                <li>Groot can absorb wood to regenerate and grow stronger</li>
+                <li>There's an entire alphabet of "Groot language" that fans have created based on his various inflections</li>
+                <li>Groot's species reproduces by planting their own splinters which grow into new Flora Colossi</li>
+                <li>Baby Groot's dance during the opening credits of Guardians Vol. 2 was animated by referring to footage of a child dancing</li>
+                <li>Groot was originally going to have a larger vocabulary in the first movie, but director James Gunn decided to limit him to just three words</li>
+            </ul>
+            
+            <h3>Groot's Best Moments</h3>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/bZj1rJjpmvQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <p>This compilation showcases some of Groot's most memorable moments from the Guardians of the Galaxy films and Avengers movies.</p>
+            </div>
+            
+            <h3>Groot Gallery</h3>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://www.reddit.com/media?url=https%3A%2F%2Fpreview.redd.it%2Fwhat-if-groot-grew-up-to-be-the-original-groot-from-v0-538dck997ejf1.jpg%3Fwidth%3D640%26crop%3Dsmart%26auto%3Dwebp%26s%3Dccc953492c49aff0d592b8855fec1dc03459646f" alt="Original Groot">
+                    <p>Original Groot from Guardians of the Galaxy</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.framestore.com/sites/default/files/styles/image_gallery_mob_688x_387_/public/2022-07/guardians%20of%20the%20galaxy%20vol%202%20image%205.jpg?h=e7bb65ee&itok=V3xSezUt" alt="Baby Groot">
+                    <p>Baby Groot from Guardians of the Galaxy Vol. 2</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://static0.cbrimages.com/wordpress/wp-content/uploads/2019/05/Teen-Groot-Avengers-Infinity-War.jpg" alt="Teen Groot">
+                    <p>Teen Groot from Avengers: Infinity War</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.sideshow.com/wp/wp-content/uploads/2017/05/image-1-4.png" alt="Classic Groot">
+                    <p>Classic Groot from Marvel Comics</p>
+                </div>
+            </div>
+            
+            <h3>Groot's Cultural Impact</h3>
+            <img src="https://www.reddit.com/media?url=https%3A%2F%2Fi.redd.it%2Fcpgc78rtvrf11.jpg" alt="Groot's Cultural Impact">
+            <p>Groot has become one of Marvel's most beloved characters, particularly due to his limited vocabulary and expressive nature. The character has spawned countless memes, merchandise, and even his own short film series.</p>
+        </section>
+    </main>
+</body>
+</html>
